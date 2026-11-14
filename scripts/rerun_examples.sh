@@ -39,6 +39,7 @@ regression_with_rounding  clinical table only (under a minute)
 urine_output_rate         clinical table only (a few minutes)
 delta_pat_hist            not an example: beat-to-beat change in PAT, every recording, 4 parts (about 25 min)
 slip_rebuild_fit          not an example: the whole-release rebuilt PPG fit the two PAT examples read, 6 parts (about 30 min)
+ppg_beat_flips            not an example: single PPG beats one frame off, every recording, 6 parts (about 1-2 h); needs slip_rebuild_fit
 L
   exit 0;;
 esac
@@ -46,6 +47,7 @@ esac
 cd "$B"
 SCRIPT=examples/$NAME.py; [ "$NAME" = delta_pat_hist ] && SCRIPT=tools/$NAME.py
 [ "$NAME" = slip_rebuild_fit ] && SCRIPT=tools/slip_rebuild.py
+[ "$NAME" = ppg_beat_flips ] && SCRIPT=tools/$NAME.py
 [ -f "$SCRIPT" ] || { echo "no $SCRIPT"; exit 1; }
 for repo in "$B" "$CODE/physiosync" "$CODE/vitaldb-reader"; do
   if [ -n "$(git -C "$repo" status --porcelain --untracked-files=no)" ]; then
@@ -168,6 +170,12 @@ Path(sys.argv[1]).write_text("".join(p.read_text() for p in parts))
 rows = sum(1 for p in parts for _ in p.open())
 print(rows, "recordings in", sys.argv[1])' "$O/fit.jsonl" $(for p in $(seq 0 $((NP - 1))); do echo "$O/fit_p$p.jsonl"; done)
     "$PY" -c "import json,sys; e=sum('error' in json.loads(l) for l in open(sys.argv[1])); print(e, 'recordings with an error row')" "$O/fit.jsonl";;
+  ppg_beat_flips)
+    # Reads the full-release sawtooth scan and the slip_rebuild_fit run (hashed as inputs) and the release's PLETH.
+    FIT=${PPG_FIT:-$W/examples_v3/slip_rebuild_fit/fit.jsonl}
+    for f in "$W/sawtooth_char/scan_full" "$FIT"; do [ -e "$f" ] || { echo "missing input: $f"; exit 1; }; done
+    P=6; all_cases | test_cases 30 | scan_parts --scan "$W/sawtooth_char/scan_full" --fit "$FIT"
+    rec "$SCRIPT" agg "$O"/part_*.jsonl --out "$O/agg";;
   delta_pat_hist)
     all_cases | test_cases | scan_parts
     rec "$SCRIPT" agg "$O"/part_*.jsonl --out "$O/agg";;
