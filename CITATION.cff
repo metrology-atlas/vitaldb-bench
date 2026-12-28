@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "vitaldb-bench: timing and data-quality audit of VitalDB"
+version: 0.2.0
+date-released: 2026-12-29
 authors:
   - family-names: Goodwin
     given-names: "Andrew J."
@@ -18,12 +20,18 @@ keywords:
   - "anaesthesia"
 preferred-citation:
   type: article
-  title: "The Metrology Atlas: describing recorded physiological data as a measurement system, with VitalDB as a first application"
+  title: "The Metrology Atlas: describing clinical time-series data as a measurement system"
   authors:
     - family-names: Goodwin
       given-names: "Andrew J."
       affiliation: "School of Biomedical Engineering, The University of Sydney"
       orcid: "https://orcid.org/0000-0002-2776-7039"
+    - family-names: Lee
+      given-names: "Hyung-Chul"
+      affiliation: "Department of Anesthesiology and Pain Medicine, Seoul National University Hospital, Seoul National University College of Medicine; Healthcare AI Research Institute, Seoul National University Hospital"
+    - family-names: Eytan
+      given-names: "Danny"
+      affiliation: "The Ruth and Bruce Rappaport Faculty of Medicine, Technion-Israel Institute of Technology; Pediatric Intensive Care Unit, Rambam Health Care Campus"
   year: 2026
   journal: "arXiv"
   doi: "10.48550/arXiv.2610.29001"
